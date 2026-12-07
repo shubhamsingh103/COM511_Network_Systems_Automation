@@ -11,7 +11,7 @@ Vagrant.configure("2") do |config|
     config.vm.define "ansible_controller" do |ansible_controller|
 
        # note local box defined in another project
-       ansible_controller.vm.box = "bento/ubuntu-24.04"
+       ansible_controller.vm.box = "bento/ubuntu-22.04"
        
        # ansible_controller.vm.synced_folder ".", "/vagrant", disabled: true
        
@@ -61,7 +61,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "ubuntu_1" do |ubuntu_1|
   
      # note local box defined in another project
-     ubuntu_1.vm.box = "bento/ubuntu-24.04"
+     ubuntu_1.vm.box = "bento/ubuntu-22.04"
          
      # ubuntu_1.vm.synced_folder ".", "/vagrant", disabled: true
      
@@ -111,7 +111,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "ubuntu_2" do |ubuntu_2|
 
      # note local box defined in another project
-     ubuntu_2.vm.box = "bento/ubuntu-24.04"
+     ubuntu_2.vm.box = "bento/ubuntu-22.04"
          
      # ubuntu_2.vm.synced_folder ".", "/vagrant", disabled: true
      
@@ -162,7 +162,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "ubuntu_bind" do |ubuntu_bind|
 
      # note local box defined in another project
-     ubuntu_bind.vm.box = "bento/ubuntu-24.04"
+     ubuntu_bind.vm.box = "bento/ubuntu-22.04"
          
      # ubuntu_bind.vm.synced_folder ".", "/vagrant", disabled: true
      
