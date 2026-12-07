@@ -37,6 +37,7 @@ rm -r /media/iso
 ### TFTPD configuration
 apt-get install -y tftpd-hpa
 cp /vagrant/config/resources/tftpd-hpa /etc/default/tftpd-hpa
+sed -i 's/\r$//' /etc/default/tftpd-hpa
 
 cp -R /vagrant/config/resources/pxelinux.cfg /srv/tftp
 cp -R /vagrant/config/resources/syslinux     /srv/tftp
