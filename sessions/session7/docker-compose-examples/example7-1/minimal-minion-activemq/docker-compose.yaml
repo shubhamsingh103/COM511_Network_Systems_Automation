@@ -1,9 +1,4 @@
 ---
-
-# using fixed ip addresses so opennms provisoning config works
-# to see all network use docker network ls
-# to see config use docker network inspect minimal-minion-activemq_N000
-# note gateway is 172.20.0.1 
 networks:
   N000:
     ipam:
@@ -13,7 +8,6 @@ networks:
     ipam:
       config:
         - subnet: 172.20.2.0/24
-
 
 volumes:
   data-postgres: {}
@@ -36,7 +30,7 @@ services:
     volumes:
       - data-postgres:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
       timeout: 30s
       retries: 3
@@ -54,8 +48,6 @@ services:
       - database
     environment:
       TZ: ${TIMEZONE:-America/New_York}
-      # JAVA_OPTS matches default in container plus enable debugger
-      # extenal jdb connection from windows using  jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=8001
       JAVA_OPTS: -Xmx1024m -XX:MaxMetaspaceSize=512m -agentlib:jdwp=transport=dt_socket,server=y,address=*:8001,suspend=n
     volumes:
       - data-opennms:/opennms-data
@@ -65,15 +57,14 @@ services:
       - ./container-fs/horizon/etc/conf.d/confd.toml:/etc/confd/confd.toml
     command: ["-s"]
     ports:
-      - "8101:8101/tcp"   # karaf ssh
-      - "8980:8980/tcp"   # web ui
-      - "10162:1162/udp"  # snmp trap
-      - "10514:10514/udp" # syslog
-      #- "61616:61616/tcp" # activemq (commented out because it is not used in this example)
-      - "8990:8990" # grpc
-      - "8001:8001" # JPDA debugging port
+      - "8101:8101/tcp"
+      - "8980:8980/tcp"
+      - "10162:1162/udp"
+      - "10514:10514/udp"
+      - "8990:8990"
+      - "8001:8001"
     healthcheck:
-      test: [ "CMD", "curl", "-f", "-I", "http://localhost:8980/opennms/login.jsp" ]
+      test: ["CMD", "curl", "-f", "-I", "http://localhost:8980/opennms/login.jsp"]
       interval: 1m
       timeout: 5s
       retries: 3
@@ -85,21 +76,27 @@ services:
     networks:
       N000:
         ipv4_address: 172.20.0.15
-      
 
   minion1:
     image: ${DOCKER_REGISTRY:-docker.io}/${DOCKER_ORG:-opennms}/${MINION_OCI:-minion}:${ONMS_VERSION:-bleeding}
     container_name: minion1
     hostname: minion1
+    depends_on:
+      horizon:
+        condition: service_healthy
     sysctls:
       net.ipv4.ping_group_range: "0 429496729"
     environment:
       TZ: ${TIMEZONE:-America/New_York}
       JAVA_MIN_MEM: 512M
       JAVA_MAX_MEM: 2048M
+      OPENNMS_HTTP_USER: ${OPENNMS_HTTP_USER:-admin}
+      OPENNMS_HTTP_PASS: ${OPENNMS_HTTP_PASS:-admin}
+      OPENNMS_BROKER_USER: ${OPENNMS_BROKER_USER:-admin}
+      OPENNMS_BROKER_PASS: ${OPENNMS_BROKER_PASS:-admin}
     volumes:
-      - './container-fs/minion1/opt/minion/minion-config.yaml:/opt/minion/minion-config.yaml'
-    command: ["-f"]
+      - ./container-fs/minion1/opt/minion/minion-config.yaml:/opt/minion/minion-config.yaml
+    command: ["-c"]
     healthcheck:
       test: "/health.sh"
       interval: 30s
@@ -119,8 +116,7 @@ services:
         ipv4_address: 172.20.0.25
       N001:
         ipv4_address: 172.20.2.25
-        
-  # snmp containers in network N000
+
   netsnmp_1_1:
     image: polinux/snmpd
     container_name: netsnmp_1_1
@@ -144,8 +140,7 @@ services:
     networks:
       N000:
         ipv4_address: 172.20.0.102
-        
-  # snmp containers in network N001
+
   netsnmp_2_1:
     image: polinux/snmpd
     container_name: netsnmp_2_1
@@ -169,4 +164,3 @@ services:
     networks:
       N001:
         ipv4_address: 172.20.2.102
-
