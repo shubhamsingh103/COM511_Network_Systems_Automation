@@ -6,11 +6,11 @@
 |      |      |
 |:---- |:---- |
 | Course and Year | COM511 Network Systems Automation 2026 | 
-| Student Name | |
-| Student Number | |
-| Student Email | |
-| Github Account Username | |
-| Github Submission Repository URL | |
+| Student Name | Shubham Singh |
+| Student Number | 103114811 |
+| Student Email | 0sings11@solent.ac.uk|
+| Github Account Username | shubhamsingh103 |
+| Github Submission Repository URL | https://github.com/shubhamsingh103/COM511_Network_Systems_Automation |
 
 ## Introduction
 
