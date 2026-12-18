@@ -1,21 +1,56 @@
-[Personal Learning Record](../../personal_journal/personal_journal.md) | [Session Notes](../sessions/README.md) 
-
-# Session 5
-
-## Topics covered
-*What topics were covered in this session*
+\# Session 5 Docker and Containerisation
 
 
 
-## Personal Notes and research following this session
-*Which class sessions and personal research refers to technology in this proposal. Link to examples.*
+\# Exercise 5.1 Using Docker Desktop
 
 
 
-## Exercises and results
-*What exercises did you complete. What results. Screen shots and notes*
+Docker Desktop installation and verification.
+
+Running an Apache container.
+
+Verifying the Apache web server
+
+Restarting and removing containers.
+
+Testing automatic container removal
 
 
 
-## Summary of learning
-*What did you learn through these exercises*
+\## Exercise 5.2 Docker in Ubuntu Using Vagrant
+
+
+
+Docker installation in Ubuntu
+
+Successful Hello World container test
+
+Building an Apache image using a Dockerfile.
+
+Running the Apache container.
+
+Verifying web server functionality
+
+Committing and pushing configurations to GitHub.
+
+
+
+\## Personal Learning
+
+
+
+IN this session i learned how docker containers work and how they share operating system resources without needing a separate operating system for each container.
+
+
+
+I gained practical experience in creating docker images using a dockerfile and running apache web servers inside containers. I also tested the web server to confirm that it was working correctly and learned how to restart, remove and automatically delete containers when they are no longer needed.
+
+
+
+overall in this session i understand how docker makes application deployment faster and easier while using fewer system resources and keeping application environments consistent.
+
+
+
+
+

@@ -1,21 +1,60 @@
-[Personal Learning Record](../../personal_journal/personal_journal.md) | [Session Notes](../sessions/README.md) 
-
-# Session 7
-
-## Topics covered
-*What topics were covered in this session*
+\# Session 7 OpenNMS and Ansible SemaphoreUI
 
 
 
-## Personal Notes and research following this session
-*Which class sessions and personal research refers to technology in this proposal. Link to examples.*
+\#  Exercise 7.1 OpenNMS
 
 
 
-## Exercises and results
-*What exercises did you complete. What results. Screen shots and notes*
+Deployed OpenNMS using Docker Compose.
+
+Accessed the OpenNMS Horizon dashboard.
+
+Configured network discovery ranges
+
+Discovered network nodes and interfaces.
+
+Tested SNMP monitoring.
+
+Monitored CPU, memory and network traffic.
+
+Tested automatic alarm generation by stopping an SNMP container
+
+Restarted the container and checked alarm recovery
+
+Committed and pushed configurations to GitHub.
 
 
 
-## Summary of learning
-*What did you learn through these exercises*
+\# Exercise 7.2 Ansible SemaphoreUI
+
+
+
+Deployed SemaphoreUI using Docker Compose.
+
+Accessed the Semaphore dashboard.
+
+Configured Ansible task templates.
+
+Tested automated Apache installation.
+
+Verified AlmaLinux and Ubuntu web servers.
+
+Committed and pushed configurations to GitHub.
+
+
+
+\## Personal Learning
+
+
+
+During the session, I developed an understanding of how OpenNMS monitors network infrastructure and how SNMP is used to collect information from network devices. I also learned how automatic alarms help administrators identifiy network failures and respond to potential issues.
+
+
+
+I explored how semaphoreUI simplifies the execution and management of ansible laybook through a graphical interface. This helped me understand how monitoring and automation can work together to decrease manual administrative tasks and improve network management. 
+
+
+
+overall, this session improved my understanding of network monitoring and automation. but the full functionality of the minion services and physical router monitoring remained unverified.
+
